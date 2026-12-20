@@ -15,18 +15,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 8.0.x
       - uses: github/codeql-action/init@v4
         with:
           languages: csharp
-          build-mode: manual
-      # Same SDK-style-only build as build.yml; SeriLogNetFrameWork is not SDK-style.
-      - name: Build SDK-style projects
-        shell: bash
-        run: |
-          for p in $(git ls-files '*.csproj' | grep -v SeriLogNetFrameWork); do
-            dotnet build "$p" --configuration Release || exit 1
-          done
+          # No build needed, so the non-SDK-style SeriLogNetFrameWork project is scanned too.
+          build-mode: none
       - uses: github/codeql-action/analyze@v4
